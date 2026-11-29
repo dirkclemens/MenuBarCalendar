@@ -38,7 +38,7 @@ MenuBarCalendar is a lightweight macOS menu bar app that puts a full month calen
 | | |
 |---|---|
 | macOS | 14 Sonoma or later |
-| Architecture | Apple Silicon only |
+| Architecture | Apple Silicon and Intel (universal) |
 | Xcode | 26 or later |
 | Swift | 5.9 or later |
 
@@ -66,7 +66,7 @@ On first launch macOS will ask for **Calendar** and **Reminders** access. You ca
 ### Prebuilt DMG
 
 A ready-to-run build is available on the [Releases](https://github.com/dirkclemens/MenuBarCalendar/releases/latest) page
-as `MenuBarCalendar.dmg` (ad-hoc signed, Apple Silicon only). Since it isn't notarized by Apple, macOS blocks it
+as `MenuBarCalendar.dmg` (ad-hoc signed, universal for Apple Silicon and Intel). Since it isn't notarized by Apple, macOS blocks it
 on first launch. Remove the quarantine flag before opening:
 
 ```bash
@@ -102,6 +102,7 @@ MenuBarCalendar/
 │   ├── ReminderRowView.swift            # Single reminder row (complete / open in Reminders)
 │   ├── NoAccessView.swift               # Shown when calendar access is denied
 │   ├── EmptyEventsView.swift            # Shown when no upcoming events
+│   ├── GlassButtonStyle.swift           # Liquid Glass buttons on macOS 26, bordered fallback before
 │   └── UpdateBadgeView.swift            # Footer hint for a newer version
 ├── Settings/
 │   ├── SettingsView.swift               # Settings form
