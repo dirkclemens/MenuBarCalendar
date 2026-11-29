@@ -23,20 +23,20 @@ struct CalendarNavigationView: View {
                     Image(systemName: "chevron.left")
                         .font(.system(size: 11, weight: .medium))
                 }
-                .buttonStyle(.glass)
+                .glassButtonStyle()
 
                 Button(action: { calendarManager.goToToday() }) {
                     Circle()
                         .fill(Color.primary.opacity(0.6))
                         .frame(width: 11, height: 11)
                 }
-                .buttonStyle(.glass)
+                .glassButtonStyle()
 
                 Button(action: { calendarManager.nextMonth() }) {
                     Image(systemName: "chevron.right")
                         .font(.system(size: 11, weight: .medium))
                 }
-                .buttonStyle(.glass)
+                .glassButtonStyle()
             }
         }
         .padding(.horizontal, 10)

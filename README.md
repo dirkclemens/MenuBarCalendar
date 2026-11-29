@@ -37,7 +37,7 @@ MenuBarCalendar is a lightweight macOS menu bar app that puts a full month calen
 
 | | |
 |---|---|
-| macOS | 26 Tahoe or later |
+| macOS | 14 Sonoma or later |
 | Architecture | Apple Silicon only |
 | Xcode | 26 or later |
 | Swift | 5.9 or later |
