@@ -67,7 +67,7 @@ struct ContentView: View {
                         .font(.system(size: 12))
                 }
     //            .buttonStyle(.plain)
-                .buttonStyle(.glass)
+                .glassButtonStyle()
                 .foregroundColor(.secondary)
                 .help(NSLocalizedString("QuitMenuTitle", comment: ""))
             }

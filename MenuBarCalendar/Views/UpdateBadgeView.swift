@@ -21,7 +21,7 @@ struct UpdateBadgeView: View {
             Label(title, systemImage: "arrow.down.circle")
                 .font(.system(size: 11))
         }
-        .buttonStyle(.glass)
+        .glassButtonStyle()
         .disabled(update.downloadURL == nil)
         .help(title)
     }
