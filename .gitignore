@@ -25,3 +25,6 @@ build-release.zsh
 
 # App icon layers (Icon Composer) belong in the repository
 !**/*.icon/Assets/*.svg
+
+# local build counter (see the "Build counter" script phase)
+.buildcounter
