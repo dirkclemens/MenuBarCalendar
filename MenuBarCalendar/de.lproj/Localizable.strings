@@ -31,3 +31,6 @@
 "UpdateAvailableFormat" = "Version %@ verfügbar";
 
 "UpdateDownload" = "Herunterladen";
+
+"AboutMenuTitle" = "Über MenuBarCalendar";
+"AboutTagline" = "Monatsraster, die nächsten Termine und Erinnerungen – immer einen Klick von der Menüleiste entfernt.";

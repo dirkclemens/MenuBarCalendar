@@ -22,3 +22,6 @@ xcuserdata/
 
 # Local release script (not part of the repo)
 build-release.zsh
+
+# App icon layers (Icon Composer) belong in the repository
+!**/*.icon/Assets/*.svg

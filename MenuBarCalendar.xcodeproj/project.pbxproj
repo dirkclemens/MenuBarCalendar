@@ -61,6 +61,9 @@
 			files = (
 			);
 			runOnlyForDeploymentPostprocessing = 0;
+			files = (
+				31B0389DCFD15682A80E7CBA /* AboutKit in Frameworks */,
+			);
 		};
 /* End PBXFrameworksBuildPhase section */
 
@@ -130,6 +133,9 @@
 			productName = MenuBarCalendar;
 			productReference = 439B4E952F18BF8C005AF287 /* MenuBarCalendar.app */;
 			productType = "com.apple.product-type.application";
+			packageProductDependencies = (
+				027291673FF553C6A201AE23 /* AboutKit */,
+			);
 		};
 /* End PBXNativeTarget section */
 
@@ -167,6 +173,9 @@
 			targets = (
 				439B4E942F18BF8C005AF287 /* MenuBarCalendar */,
 				43C0A1012F60000000000006 /* MenuBarCalendarTests */,
+			);
+			packageReferences = (
+				779EDAEEA21A0B504BBE9793 /* XCRemoteSwiftPackageReference "AboutKit" */,
 			);
 		};
 /* End PBXProject section */
@@ -507,6 +516,29 @@
 			defaultConfigurationName = Release;
 		};
 /* End XCConfigurationList section */
+
+/* Begin XCSwiftPackageProductDependency section */
+		027291673FF553C6A201AE23 /* AboutKit */ = {
+			isa = XCSwiftPackageProductDependency;
+			package = 779EDAEEA21A0B504BBE9793 /* XCRemoteSwiftPackageReference "AboutKit" */;
+			productName = AboutKit;
+		};
+/* End XCSwiftPackageProductDependency section */
+
+/* Begin XCRemoteSwiftPackageReference section */
+		779EDAEEA21A0B504BBE9793 /* XCRemoteSwiftPackageReference "AboutKit" */ = {
+			isa = XCRemoteSwiftPackageReference;
+			repositoryURL = "https://github.com/dirkclemens/AboutKit";
+			requirement = {
+				kind = upToNextMajorVersion;
+				minimumVersion = 1.0.0;
+			};
+		};
+/* End XCRemoteSwiftPackageReference section */
+
+/* Begin PBXBuildFile section */
+		31B0389DCFD15682A80E7CBA /* AboutKit in Frameworks */ = {isa = PBXBuildFile; productRef = 027291673FF553C6A201AE23 /* AboutKit */; };
+/* End PBXBuildFile section */
 	};
 	rootObject = 439B4E8D2F18BF8C005AF287 /* Project object */;
 }

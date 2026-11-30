@@ -3,6 +3,7 @@
 //  MenuBarCalendar
 //
 
+import AboutKit
 import SwiftUI
 
 struct ContentView: View {
@@ -61,6 +62,14 @@ struct ContentView: View {
                 }
 
                 Spacer()
+
+                Button(action: { AboutWindowController.shared.show(.app) }) {
+                    Image(systemName: "info.circle")
+                        .font(.system(size: 12))
+                }
+                .glassButtonStyle()
+                .foregroundColor(.secondary)
+                .help(NSLocalizedString("AboutMenuTitle", comment: ""))
 
                 Button(action: { NSApp.terminate(nil) }) {
                     Image(systemName: "power")

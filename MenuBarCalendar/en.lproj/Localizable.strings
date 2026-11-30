@@ -31,3 +31,6 @@
 "UpdateAvailableFormat" = "Version %@ available";
 
 "UpdateDownload" = "Download";
+
+"AboutMenuTitle" = "About MenuBarCalendar";
+"AboutTagline" = "Month grid, upcoming events and reminders – one click away in the menu bar.";
