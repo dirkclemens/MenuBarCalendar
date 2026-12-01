@@ -1,0 +1,28 @@
+{
+  "sourceLanguage" : "en",
+  "strings" : {
+    "NSCalendarsUsageDescription" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "MenuBarCalendar braucht Zugriff, um deine nächsten Termine anzuzeigen."
+          }
+        }
+      }
+    },
+    "NSRemindersUsageDescription" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "MenuBarCalendar braucht Zugriff, um deine Erinnerungen mit Fälligkeitsdatum anzuzeigen."
+          }
+        }
+      }
+    }
+  },
+  "version" : "1.0"
+}

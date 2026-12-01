@@ -69,7 +69,7 @@ struct ContentView: View {
                 }
                 .glassButtonStyle()
                 .foregroundColor(.secondary)
-                .help(NSLocalizedString("AboutMenuTitle", comment: ""))
+                .help("About MenuBarCalendar")
 
                 Button(action: { NSApp.terminate(nil) }) {
                     Image(systemName: "power")
@@ -78,7 +78,7 @@ struct ContentView: View {
     //            .buttonStyle(.plain)
                 .glassButtonStyle()
                 .foregroundColor(.secondary)
-                .help(NSLocalizedString("QuitMenuTitle", comment: ""))
+                .help("Quit")
             }
             .padding(.horizontal, 2)
             .padding(.vertical, 2)
@@ -109,9 +109,9 @@ struct ContentView: View {
     private var pageTitle: String {
         switch page {
         case .calendar:
-            return NSLocalizedString("AppTitle", comment: "Menu bar app title")
+            return String(localized: "Calendar", comment: "Menu bar app title")
         case .settings:
-            return NSLocalizedString("Settings", comment: "Settings window title")
+            return String(localized: "Settings", comment: "Settings window title")
         }
     }
 

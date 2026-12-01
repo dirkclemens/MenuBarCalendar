@@ -56,9 +56,9 @@ struct EventsListView: View {
     private func dayLabelFor(date: Date) -> String {
         let calendar = Calendar.current
         if calendar.isDateInToday(date) {
-            return NSLocalizedString("DayLabelToday", comment: "")
+            return String(localized: "Today")
         } else if calendar.isDateInTomorrow(date) {
-            return NSLocalizedString("DayLabelTomorrow", comment: "")
+            return String(localized: "Tomorrow")
         } else {
             return Formatters.weekday.string(from: date)
         }

@@ -9,7 +9,7 @@ struct UpdateBadgeView: View {
     let update: UpdateChecker.AvailableUpdate
 
     private var title: String {
-        String(format: NSLocalizedString("UpdateAvailableFormat", comment: ""), update.version)
+        String(localized: "Version \(update.version) available")
     }
 
     var body: some View {

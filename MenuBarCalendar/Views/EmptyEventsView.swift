@@ -6,7 +6,7 @@ import SwiftUI
 
 struct EmptyEventsView: View {
     var body: some View {
-        Text(NSLocalizedString("NoUpcomingEvents", comment: ""))
+        Text("No upcoming events")
             .font(.system(size: 12))
             .foregroundColor(.secondary)
             .frame(maxWidth: .infinity)

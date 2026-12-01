@@ -32,7 +32,7 @@ struct EventRowView: View {
                 .opacity(isPastEvent ? 0.5 : 1.0)
 
             VStack(alignment: .leading, spacing: 2) {
-                Text(event.title ?? NSLocalizedString("UntitledEvent", comment: ""))
+                Text(event.title ?? String(localized: "Untitled"))
                     .font(.system(size: 12))
                     .lineLimit(1)
                     .foregroundColor(isPastEvent ? .secondary : .primary)

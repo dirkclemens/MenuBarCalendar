@@ -17,10 +17,10 @@ struct SettingsView: View {
 
     var body: some View {
         Form {
-            Section(NSLocalizedString("SettingsCalendars", comment: "")) {
+            Section("Calendars") {
                 VStack {
                     CalendarsListView(calendarManager: calendarManager)
-                    Text(NSLocalizedString("SettingsCalendarsHint", comment: ""))
+                    Text("Select calendars to show in the menu bar")
                         .font(.system(size: 11))
                         .foregroundColor(.secondary)
                         .padding(.top, 4)
@@ -28,8 +28,8 @@ struct SettingsView: View {
                 }
             }
             
-            Section(NSLocalizedString("SettingsReminders", comment: "")) {
-                Toggle(NSLocalizedString("SettingsShowReminders", comment: ""), isOn: $showReminders)
+            Section("Reminders") {
+                Toggle("Show reminders", isOn: $showReminders)
                 
                 if showReminders && calendarManager.hasRemindersAccess {
                     ReminderListsView(calendarManager: calendarManager)
@@ -38,7 +38,7 @@ struct SettingsView: View {
                 if !calendarManager.hasRemindersAccess {
                     SettingsRowView(
                         icon: "lock.shield",
-                        title: NSLocalizedString("SettingsRemindersPrivacy", comment: ""),
+                        title: String(localized: "Reminders Privacy Settings"),
                         action: {
                             if let url = URL(string: "x-apple.systempreferences:com.apple.preference.security?Privacy_Reminders") {
                                 NSWorkspace.shared.open(url)
@@ -48,8 +48,8 @@ struct SettingsView: View {
                 }
             }
             
-            Section(NSLocalizedString("SettingsGeneral", comment: "")) {
-                Toggle(NSLocalizedString("LaunchAtLoginMenuTitle", comment: ""), isOn: $launchAtLogin)
+            Section("General") {
+                Toggle("Launch at Login", isOn: $launchAtLogin)
                     .onChange(of: launchAtLogin) { _, enabled in
                         guard let appDelegate = AppDelegate.instance,
                               appDelegate.isLaunchOnLoginEnabled() != enabled else { return }
@@ -59,28 +59,25 @@ struct SettingsView: View {
                     }
                 
                 Stepper(value: $eventsListDaysRange, in: 1...30, step: 1) {
-                    Text(String(
-                        format: NSLocalizedString("SettingsEventsRangeFormat", comment: ""),
-                        eventsListDaysRange
-                    ))
+                    Text("Show next \(eventsListDaysRange) days")
                 }
                 .onChange(of: eventsListDaysRange) { _, _ in
                     calendarManager.refreshVisibleContent(force: false)
                 }
                 
-                Toggle(NSLocalizedString("SettingsShowNextEvent", comment: ""), isOn: $showNextEventInMenuBar)
+                Toggle("Show next event in menu bar", isOn: $showNextEventInMenuBar)
                 if showNextEventInMenuBar {
-                    Toggle(NSLocalizedString("SettingsShowAllDayEvents", comment: ""), isOn: $showAllDayEventsInMenuBar)
+                    Toggle("Include all-day events in menu bar", isOn: $showAllDayEventsInMenuBar)
                         .onChange(of: showAllDayEventsInMenuBar) { _, _ in
                             calendarManager.refreshNextEvent()
                         }
                 }
             }
             
-            Section(NSLocalizedString("SettingsEvents", comment: "")) {
+            Section("Events") {
                 SettingsRowView(
                     icon: "lock.shield",
-                    title: NSLocalizedString("SettingsCalendarPrivacy", comment: ""),
+                    title: String(localized: "Calendar Privacy Settings"),
                     action: {
                         if let url = URL(string: "x-apple.systempreferences:com.apple.preference.security?Privacy_Calendars") {
                             NSWorkspace.shared.open(url)
@@ -89,14 +86,14 @@ struct SettingsView: View {
                 )
             }
 
-            Section(NSLocalizedString("SettingsAbout", comment: "")) {
-                LabeledContent(NSLocalizedString("SettingsVersion", comment: ""), value: UpdateChecker.currentVersion)
+            Section("About") {
+                LabeledContent("Version", value: UpdateChecker.currentVersion)
                 if let update = updateChecker.availableUpdate {
                     HStack {
-                        Text(String(format: NSLocalizedString("UpdateAvailableFormat", comment: ""), update.version))
+                        Text("Version \(update.version) available")
                         Spacer()
                         if let url = update.downloadURL {
-                            Button(NSLocalizedString("UpdateDownload", comment: "")) {
+                            Button("Download") {
                                 NSWorkspace.shared.open(url)
                             }
                         }

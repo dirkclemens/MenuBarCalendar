@@ -27,7 +27,7 @@ struct CalendarSelectionView: View {
             }
         }
         .focusable(false)
-        .accessibility(label: Text(String(format: NSLocalizedString("CalendarAccessibilityLabel", comment: ""), calendar.title)))
+        .accessibility(label: Text("\(calendar.title) calendar"))
         .padding(.horizontal, 6)
         .padding(.vertical, 6)
         .contentShape(Rectangle())

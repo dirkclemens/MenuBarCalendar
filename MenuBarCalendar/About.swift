@@ -4,7 +4,7 @@ import Foundation
 extension AboutConfiguration {
     /// Contents of the “About MenuBarCalendar” window (AboutKit).
     static let app = AboutConfiguration(
-        tagline: NSLocalizedString("AboutTagline", comment: ""),
+        tagline: String(localized: "Month grid, upcoming events and reminders – one click away in the menu bar."),
         links: [
             .sourceCode(URL(string: "https://github.com/dirkclemens/MenuBarCalendar")!),
             .website(URL(string: "https://www.adcore.de/public/MenuBarCalendar/landing.html")!),

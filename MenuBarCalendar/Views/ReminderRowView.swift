@@ -32,15 +32,15 @@ struct ReminderRowView: View {
             }
             .buttonStyle(.plain)
             .disabled(isCompleting)
-            .help(NSLocalizedString("MarkReminderCompleted", comment: ""))
-            .accessibilityLabel(NSLocalizedString("MarkReminderCompleted", comment: ""))
+            .help("Mark as completed")
+            .accessibilityLabel("Mark as completed")
 
             Text(timeLabel ?? "")
                 .font(.system(size: 11, weight: .medium))
                 .foregroundColor(.secondary)
                 .frame(width: 50, alignment: .leading)
 
-            Text(reminder.title ?? NSLocalizedString("UntitledReminder", comment: ""))
+            Text(reminder.title ?? String(localized: "Untitled"))
                 .font(.system(size: 12))
                 .lineLimit(1)
                 .truncationMode(.tail)

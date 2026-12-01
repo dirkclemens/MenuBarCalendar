@@ -37,7 +37,7 @@ struct MenuBarEventLabel: View {
     let event: EKEvent
 
     private var label: String {
-        let title = event.title ?? NSLocalizedString("UntitledEvent", comment: "")
+        let title = event.title ?? String(localized: "Untitled")
         if event.isAllDay { return title }
         return " \(Formatters.time.string(from: event.startDate)) \(title)"
     }

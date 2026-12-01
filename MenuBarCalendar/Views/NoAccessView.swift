@@ -15,7 +15,7 @@ struct NoAccessView: View {
                 Image(systemName: "calendar.badge.exclamationmark")
                     .font(.system(size: 13))
                     .foregroundColor(.secondary)
-                Text(NSLocalizedString("CalendarAccessRequired", comment: ""))
+                Text("Calendar access required")
                     .font(.system(size: 11))
                     .foregroundColor(.secondary)
                     .lineLimit(1)
@@ -29,7 +29,7 @@ struct NoAccessView: View {
                 Image(systemName: "calendar.badge.exclamationmark")
                     .font(.system(size: 24))
                     .foregroundColor(.secondary)
-                Text(NSLocalizedString("CalendarAccessRequired", comment: ""))
+                Text("Calendar access required")
                     .font(.system(size: 12))
                     .foregroundColor(.secondary)
                 settingsButton
@@ -40,7 +40,7 @@ struct NoAccessView: View {
     }
 
     private var settingsButton: some View {
-        Button(NSLocalizedString("OpenSystemSettings", comment: "")) {
+        Button("Open System Settings") {
             if let url = URL(string: "x-apple.systempreferences:com.apple.preference.security?Privacy_Calendars") {
                 NSWorkspace.shared.open(url)
             }
