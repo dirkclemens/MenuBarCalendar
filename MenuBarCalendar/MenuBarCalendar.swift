@@ -35,11 +35,15 @@ struct MenuBarCalendarApp: App {
 /// Compact event label shown in the menu bar next to the calendar icon.
 struct MenuBarEventLabel: View {
     let event: EKEvent
+    @AppStorage("eventsLabelMaxLength") private var eventsLabelMaxLength = 20
 
     private var label: String {
         let title = event.title ?? String(localized: "Untitled")
-        if event.isAllDay { return title }
-        return " \(Formatters.time.string(from: event.startDate)) \(title)"
+        let shortTitle = title.count > eventsLabelMaxLength
+            ? String(title.prefix(eventsLabelMaxLength)) + "…"
+            : title
+        if event.isAllDay { return shortTitle }
+        return " \(Formatters.time.string(from: event.startDate)) \(shortTitle)"
     }
 
     var body: some View {

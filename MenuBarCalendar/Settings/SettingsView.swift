@@ -11,6 +11,7 @@ struct SettingsView: View {
     @ObservedObject private var updateChecker = UpdateChecker.shared
     @AppStorage("showNextEventInMenuBar") private var showNextEventInMenuBar = true
     @AppStorage("eventsListDaysRange") private var eventsListDaysRange = 7
+    @AppStorage("eventsLabelMaxLength") private var eventsLabelMaxLength = 20
     @AppStorage("showReminders") private var showReminders = true
     @AppStorage("showAllDayEventsInMenuBar") private var showAllDayEventsInMenuBar = false
     @State private var launchAtLogin = AppDelegate.instance?.isLaunchOnLoginEnabled() ?? false
@@ -66,6 +67,14 @@ struct SettingsView: View {
                 }
                 
                 Toggle("Show next event in menu bar", isOn: $showNextEventInMenuBar)
+                
+                Stepper(value: $eventsLabelMaxLength, in: 5...80, step: 5) {
+                    Text("max. label length in menu bar: \(eventsLabelMaxLength)")
+                }
+                .onChange(of: eventsLabelMaxLength) { _, _ in
+                    calendarManager.refreshVisibleContent(force: false)
+                }
+
                 if showNextEventInMenuBar {
                     Toggle("Include all-day events in menu bar", isOn: $showAllDayEventsInMenuBar)
                         .onChange(of: showAllDayEventsInMenuBar) { _, _ in
