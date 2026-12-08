@@ -14,6 +14,7 @@ struct SettingsView: View {
     @AppStorage("eventsListDaysRange") private var eventsListDaysRange = 7
     @AppStorage("eventsLabelMaxLength") private var eventsLabelMaxLength = 20
     @AppStorage("showReminders") private var showReminders = true
+    @AppStorage("showDockIcon") private var showDockIcon = false
     @AppStorage("showAllDayEventsInMenuBar") private var showAllDayEventsInMenuBar = false
     @State private var launchAtLogin = AppDelegate.instance?.isLaunchOnLoginEnabled() ?? false
 
@@ -58,6 +59,11 @@ struct SettingsView: View {
                         appDelegate.setLaunchOnLogin(enabled: enabled)
                         // Reflect the real state if registration failed or needs approval.
                         launchAtLogin = appDelegate.isLaunchOnLoginEnabled()
+                    }
+
+                Toggle("Show Dock icon", isOn: $showDockIcon)
+                    .onChange(of: showDockIcon) { _, value in
+                        DockIconManager.apply(showDockIcon: value)
                     }
                 
                 Stepper(value: $eventsListDaysRange, in: 1...30, step: 1) {

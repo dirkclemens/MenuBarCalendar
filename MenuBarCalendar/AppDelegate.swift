@@ -16,8 +16,8 @@ class AppDelegate: NSObject, NSApplicationDelegate {
 
     func applicationDidFinishLaunching(_ notification: Notification) {
         AppDelegate.instance = self
-        // no Dock Icon
-        NSApp.setActivationPolicy(.accessory)
+        // Dock icon only if switched on in Settings.
+        DockIconManager.apply(showDockIcon: UserDefaults.standard.bool(forKey: "showDockIcon"))
         scheduleIconUpdate()
         scheduleEventRefresh()
         scheduleNextEventUpdates()
