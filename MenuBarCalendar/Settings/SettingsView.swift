@@ -4,6 +4,7 @@
 
 
 import SwiftUI
+import UpdateKit
 import EventKit
 
 struct SettingsView: View {
@@ -97,15 +98,13 @@ struct SettingsView: View {
 
             Section("About") {
                 LabeledContent("Version", value: UpdateChecker.currentVersion)
-                if let update = updateChecker.availableUpdate {
-                    HStack {
+                HStack {
+                    if let update = updateChecker.availableUpdate {
                         Text("Version \(update.version) available")
-                        Spacer()
-                        if let url = update.downloadURL {
-                            Button("Download") {
-                                NSWorkspace.shared.open(url)
-                            }
-                        }
+                    }
+                    Spacer()
+                    Button("Check for Updates…") {
+                        Updater.shared.checkNow()
                     }
                 }
             }

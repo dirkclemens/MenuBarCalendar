@@ -3,6 +3,7 @@
 //
 
 import SwiftUI
+import UpdateKit
 
 /// Small footer hint shown when a newer version is available.
 struct UpdateBadgeView: View {
@@ -14,15 +15,12 @@ struct UpdateBadgeView: View {
 
     var body: some View {
         Button {
-            if let url = update.downloadURL {
-                NSWorkspace.shared.open(url)
-            }
+            Updater.shared.checkNow()
         } label: {
             Label(title, systemImage: "arrow.down.circle")
                 .font(.system(size: 11))
         }
         .glassButtonStyle()
-        .disabled(update.downloadURL == nil)
         .help(title)
     }
 }

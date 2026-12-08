@@ -24,7 +24,7 @@ MenuBarCalendar is a lightweight macOS menu bar app that puts a full month calen
 - ✅ **Reminders** with due dates — tick them off right in the list, tap to open in Reminders
 - ⏱ **Next event in the menu bar** (optional), updated every minute
 - 🔄 **Live updates** — changes from Calendar, Reminders or iCloud appear immediately
-- ⬆️ **Update hint** — shows when a newer version is available
+- ⬆️ **Updates itself** — a new release is downloaded, checked and installed on restart (also via “Check for Updates…” in Settings)
 - ⚙️ **Settings** — select which calendars and reminder lists to show, toggle launch at login
 - 🌍 **Localised** — English and German (follows system language)
 - 🌙 **Midnight refresh** — icon and selected date always show today

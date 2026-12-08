@@ -3,6 +3,7 @@
 //
 
 import SwiftUI
+import UpdateKit
 import AppKit
 import ServiceManagement
 
@@ -20,7 +21,10 @@ class AppDelegate: NSObject, NSApplicationDelegate {
         scheduleIconUpdate()
         scheduleEventRefresh()
         scheduleNextEventUpdates()
-        UpdateChecker.shared.start()
+        UpdateChecker.shared.start()        // shows the hint in the popover and in Settings
+        if !AppEnvironment.isRunningTests {
+            Updater.shared.start(.app)      // downloads and installs
+        }
         NSWorkspace.shared.notificationCenter.addObserver(
             self,
             selector: #selector(systemDidWake),
